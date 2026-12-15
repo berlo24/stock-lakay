@@ -26,6 +26,7 @@ Comptes : `proprietaire`/1111, `responsable`/2222, `caissier`/3333, `caissier2`/
 - [Architecture, schéma de données, synchronisation, évolution multi-magasins](docs/ARCHITECTURE.md)
 - [Installation Windows, Android et service de synchronisation](docs/INSTALLATION.md)
 - [Rapport des scénarios vérifiés](docs/RAPPORT-TESTS.md)
+- [Signer l'installateur Windows](docs/SIGNATURE-WINDOWS.md)
 
 ## Structure
 ```

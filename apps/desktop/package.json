@@ -11,7 +11,8 @@
     "copy-web": "node -e \"const fs=require('fs');fs.rmSync('web',{recursive:true,force:true});fs.cpSync('../web/dist','web',{recursive:true})\"",
     "start": "npm run build -w @stock-lakay/web --prefix ../.. && npm run copy-web && electron .",
     "dist:win": "npm run build -w @stock-lakay/web --prefix ../.. && npm run copy-web && electron-builder --win nsis --x64",
-    "dist:dir": "npm run build -w @stock-lakay/web --prefix ../.. && npm run copy-web && electron-builder --dir"
+    "dist:dir": "npm run build -w @stock-lakay/web --prefix ../.. && npm run copy-web && electron-builder --dir",
+    "dist:win:signed": "npm run build -w @stock-lakay/web --prefix ../.. && npm run copy-web && electron-builder --win nsis --x64 --config electron-builder.signed.cjs"
   },
   "dependencies": {
     "@stock-lakay/core": "0.1.0",
@@ -24,11 +25,34 @@
   "build": {
     "appId": "ht.stocklakay.caisse",
     "productName": "Stock Lakay",
-    "directories": { "output": "out" },
-    "files": ["main.js", "web/**", "package.json"],
-    "asarUnpack": ["**/node_modules/better-sqlite3/**"],
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "main.js",
+      "web/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**"
+    ],
     "npmRebuild": true,
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Stock Lakay" }
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Stock Lakay"
+    }
   }
 }
