@@ -5,7 +5,7 @@
   "type": "module",
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
-    "test": "node --test --test-concurrency=1 packages/core/test/ apps/server/test/",
+    "test": "node --test --test-concurrency=1 \"packages/core/test/*.test.js\" \"apps/server/test/*.test.js\"",
     "hub": "node apps/server/src/main.js --mode hub",
     "register": "node apps/server/src/main.js --mode register",
     "dev:web": "npm run dev -w apps/web",
