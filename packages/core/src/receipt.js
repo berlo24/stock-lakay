@@ -29,7 +29,7 @@ export function receiptLines(settings, sale) {
   L.push(pad('TOTAL', formatMoney(sale.total_minor)), hr);
   for (const p of sale.payments.filter((x) => x.kind === 'payment')) {
     L.push(pad(`${METHOD[p.method]}${p.status === 'pending' ? ' (en attente)' : ''}`, formatMoney(p.amount_minor, p.currency)));
-    if (p.currency !== 'HTG') L.push(pad(`  Taux 1 USD = ${p.rate} HTG`, `= ${formatMoney(p.amount_htg_minor)}`));
+    if (p.currency !== 'HTG') L.push(pad(`  Taux 1 USD = ${String(Number(p.rate)).replace('.', ',')} HTG`, `= ${formatMoney(p.amount_htg_minor)}`));
     if (p.reference) L.push(`  Réf. : ${p.reference}`);
   }
   if (sale.change_amount_minor) L.push(pad(`Monnaie rendue (${sale.change_currency})`, formatMoney(sale.change_amount_minor, sale.change_currency)));
