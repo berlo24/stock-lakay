@@ -3,13 +3,21 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "test": "node --test --test-concurrency=1 \"packages/core/test/*.test.js\" \"apps/server/test/*.test.js\"",
     "hub": "node apps/server/src/main.js --mode hub",
     "register": "node apps/server/src/main.js --mode register",
     "dev:web": "npm run dev -w apps/web",
-    "build:web": "npm run build -w apps/web"
+    "build:web": "npm run build -w apps/web",
+    "demo": "npm run build:web && node scripts/demo.js",
+    "desktop": "npm start -w stock-lakay-desktop",
+    "desktop:win": "npm run dist:win -w stock-lakay-desktop"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=22.12"
+  }
 }

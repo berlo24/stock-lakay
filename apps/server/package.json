@@ -3,5 +3,12 @@
   "version": "0.1.0",
   "type": "module",
   "main": "src/main.js",
-  "dependencies": { "@stock-lakay/core": "0.1.0", "pdfkit": "^0.15.0" }
+  "dependencies": {
+    "@stock-lakay/core": "0.1.0",
+    "pdfkit": "^0.15.0"
+  },
+  "exports": {
+    ".": "./src/main.js",
+    "./app": "./src/app.js"
+  }
 }

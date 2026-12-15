@@ -4,5 +4,5 @@
   "type": "module",
   "main": "src/index.js",
   "exports": { ".": "./src/index.js" },
-  "dependencies": { "better-sqlite3": "^11.7.0", "decimal.js": "^10.4.3" }
+  "dependencies": { "better-sqlite3": "^13.2.0", "decimal.js": "^10.4.3" }
 }
