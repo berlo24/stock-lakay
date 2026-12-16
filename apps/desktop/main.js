@@ -18,6 +18,21 @@ function loadConfig() {
   return { file, ...DEFAULTS, ...JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 
+// Version Microsoft Store (MSIX) : Windows range les fichiers écrits dans %APPDATA% dans un dossier privé du paquet.
+// L'application les voit à l'adresse habituelle, mais l'Explorateur et le Bloc-notes non : on leur donne le vrai chemin.
+function cheminVisible(p) {
+  if (!process.windowsStore || !process.env.APPDATA || !process.env.LOCALAPPDATA) return p;
+  // dossier d'installation : ...\WindowsApps\<Nom>_<Version>_<Archi>_<Ressource>_<IdEditeur>\...
+  const dossier = path.basename(path.dirname(process.execPath));
+  const parts = dossier.split('_');
+  if (parts.length < 5) return p;
+  const familleDuPaquet = `${parts[0]}_${parts[parts.length - 1]}`;
+  const roaming = path.resolve(process.env.APPDATA);
+  if (!path.resolve(p).toLowerCase().startsWith(roaming.toLowerCase())) return p;
+  const reel = path.join(process.env.LOCALAPPDATA, 'Packages', familleDuPaquet, 'LocalCache', 'Roaming', path.relative(roaming, path.resolve(p)));
+  return fs.existsSync(reel) ? reel : p;
+}
+
 if (!app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 
@@ -39,9 +54,9 @@ app.whenReady().then(async () => {
 
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Fichier', submenu: [
-      { label: 'Ouvrir la configuration (adresse du service, identifiant de caisse)', click: () => shell.openPath(cfg.file) },
+      { label: 'Ouvrir la configuration (adresse du service, identifiant de caisse)', click: () => shell.openPath(cheminVisible(cfg.file)) },
       { label: 'Ouvrir le dossier des sauvegardes', click: () => { fs.mkdirSync(node.backupDir, { recursive: true }); shell.openPath(node.backupDir); } },
-      { label: 'Ouvrir le dossier des données', click: () => shell.openPath(app.getPath('userData')) },
+      { label: 'Ouvrir le dossier des données', click: () => shell.openPath(cheminVisible(app.getPath('userData'))) },
       { type: 'separator' }, { role: 'quit', label: 'Quitter' },
     ] },
     { label: 'Affichage', submenu: [{ role: 'reload', label: 'Recharger' }, { role: 'togglefullscreen', label: 'Plein écran' }, { role: 'zoomIn', label: 'Agrandir' }, { role: 'zoomOut', label: 'Réduire' }, { role: 'resetZoom', label: 'Taille normale' }] },

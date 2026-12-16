@@ -1,0 +1,26 @@
+name: Paquets Windows
+# Vérifie que l'installateur .exe et le paquet Microsoft Store (.appx) se construisent.
+# Les paquets produits ici ne sont PAS signés : la signature se fait sur le PC de l'éditeur
+# (certificat) ou par le Microsoft Store. Voir docs/SIGNATURE-WINDOWS.md.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['apps/desktop/**', 'apps/web/**', 'packages/**', '.github/workflows/windows.yml']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run desktop:win
+      - run: npm run desktop:store
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock-lakay-windows-non-signe
+          path: |
+            apps/desktop/out/*.exe
+            apps/desktop/out/*.appx
+          retention-days: 7

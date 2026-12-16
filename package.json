@@ -15,7 +15,9 @@
     "build:web": "npm run build -w apps/web",
     "demo": "npm run build:web && node scripts/demo.js",
     "desktop": "npm start -w stock-lakay-desktop",
-    "desktop:win": "npm run dist:win -w stock-lakay-desktop"
+    "desktop:win": "npm run dist:win -w stock-lakay-desktop",
+    "desktop:store": "npm run dist:store -w stock-lakay-desktop",
+    "desktop:dir": "npm run dist:dir -w stock-lakay-desktop"
   },
   "engines": {
     "node": ">=22.12"
