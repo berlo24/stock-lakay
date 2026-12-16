@@ -37,6 +37,8 @@ Sur un PC Windows 10/11 64 bits, avec Node.js 22.12+, Git et les **outils de com
 npm install
 npm run desktop:win      # produit apps/desktop/out/Stock Lakay Setup 0.1.0.exe
 ```
+
+> **Smart App Control** bloque l'installateur s'il n'est pas signé. Pour une application acceptée par Windows (paquet Microsoft Store gratuit, ou `.exe` signé avec un certificat), suivez [SIGNATURE-WINDOWS.md](SIGNATURE-WINDOWS.md).
 Installez le `.exe`. Au premier lancement, le fichier `config.json` est créé dans `%APPDATA%\Stock Lakay\` (menu **Fichier › Ouvrir la configuration**) :
 
 ```json
